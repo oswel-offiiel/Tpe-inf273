@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vote</title>
+    <link rel="stylesheet" href="autre-style.css">
+</head>
+
+<body>
+    <main class="container vote-page">
+        <h2>Processus de Vote Électronique</h2>
+        <p class="subtitle">Vous devez vous authentifier pour accéder au bulletin de vote. [span_3](start_span)Vous
+            n'aurez qu'un seul choix possible[span_3](end_span).</p>
+
+        <section id="authVoteSection" class="step-section active">
+            <h3>Authentification Électeur</h3>
+            <div class="data-form">
+                <div class="form-group">
+                    <label for="voteID">Votre Identifiant Électeur Unique :</label>
+                    <input type="text" id="voteID" required>
+                </div>
+                <button onclick="simulateVoteAuth()" class="submit-button">Accéder au Bulletin de Vote</button>
+            </div>
+        </section>
+
+        <section id="bulletinSection" class="step-section" style="display:none;">
+            <h3>Voter pour l'Élection Présidentielle</h3>
+            <p>Veuillez cliquer sur le candidat de votre choix. Ce choix est définitif.</p>
+            <form id="voteForm" class="data-form candidate-list">
+
+                <label class="candidate-option">
+                    <input type="radio" name="choix" value="candidatA" required>
+                    <div class="candidate-info">
+                        <h4>Candidat A</h4>
+                        <p>Parti de l'Harmonie (PH)</p>
+                    </div>
+                </label>
+
+                <label class="candidate-option">
+                    <input type="radio" name="choix" value="candidatB" required>
+                    <div class="candidate-info">
+                        <h4>Candidat B</h4>
+                        <p>Union pour le Progrès (UP)</p>
+                    </div>
+                </label>
+
+                <label class="candidate-option">
+                    <input type="radio" name="choix" value="blanc" required>
+                    <div class="candidate-info">
+                        <h4>Vote Blanc</h4>
+                        <p>Je souhaite m'exprimer sans choisir de candidat.</p>
+                    </div>
+                </label>
+
+                <button type="submit" class="submit-button confirm-vote-button">Confirmer mon Vote Unique</button>
+            </form>
+        </section>
+
+        <div id="voteMessage" class="quitus-box" style="display:none; border-left-color: #007bff;">
+        </div>
+    </main>
+</body>
+
+</html>

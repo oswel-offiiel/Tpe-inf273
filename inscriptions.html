@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>inscription</title>
+    <link rel="stylesheet" href="autre-style.css">
+</head>
+
+<body>
+    <main class="container form-page">
+        <h2>Inscription aux Listes Électorales</h2>
+        <p class="subtitle">Veuillez remplir le formulaire ci-dessous pour obtenir votre identifiant unique d'électeur.
+        </p>
+
+        <form id="inscriptionForm" class="data-form">
+            <h3>Informations Personnelles</h3>
+            <div class="form-group">
+                <label for="nom">Nom Complet :</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="dateNaissance">Date de Naissance :</label>
+                <input type="date" id="dateNaissance" name="dateNaissance" required>
+            </div>
+            <div class="form-group">
+                <label for="adresse">Adresse Résidentielle :</label>
+                <input type="text" id="adresse" name="adresse" required>
+            </div>
+            <div class="form-group">
+                <label for="lieuVote">Bureau de Vote Souhaité :</label>
+                <select id="lieuVote" name="lieuVote" required>
+                    <option value="">-- Choisir un lieu --</option>
+                    <option value="A">Bureau A</option>
+                    <option value="B">Bureau B</option>
+                    <option value="C">Bureau C</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-button">M'inscrire et Obtenir mon Quitus</button>
+        </form>
+
+        <div id="quitusSection" class="quitus-box" style="display:none;">
+            <h3>✅ Quitus d'Inscription</h3>
+            <p>Félicitations ! Votre inscription a été enregistrée.</p>
+            <div class="quitus-details">
+                <p><strong>Identifiant Électeur Unique :</strong> <span id="electorID">INF273-0001</span></p>
+                <p><strong>Nom Enregistré :</strong> <span id="quitusNom"></span></p>
+                <p><strong>Lieu de Vote :</strong> <span id="quitusLieu"></span></p>
+            </div>
+            <button onclick="window.print()" class="print-button">Imprimer le Quitus</button>
+        </div>
+    </main>
+</body>
+
+</html>

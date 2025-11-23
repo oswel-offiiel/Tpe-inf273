@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aide</title>
+    <link rel="stylesheet" href="autre-style.css">
+</head>
+
+<body>
+    <main class="container help-page">
+        <h2>Aide et Description du Processus Électoral</h2>
+        [span_4](start_span)<p class="subtitle">Ce guide fournit une description et une précision des différentes pages
+            du site et des étapes à suivre[span_4](end_span).</p>
+
+        <div class="accordion-container">
+
+            <div class="accordion-item">
+                <button class="accordion-header">1. Processus d'Inscription aux Listes Électorales</button>
+                <div class="accordion-content">
+                    <p>La page **Inscriptions** permet à tout citoyen éligible de s'enregistrer pour la première fois.
+                        Il est obligatoire de fournir des informations personnelles exactes pour valider l'inscription.
+                        À la fin, un **quitus** contenant un **identifiant unique** est généré. [span_5](start_span)Cet
+                        identifiant est indispensable pour l'authentification lors du vote et de la
+                        candidature[span_5](end_span).</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">2. Inscription comme Candidat</button>
+                <div class="accordion-content">
+                    <p>La page **Candidats** est réservée à ceux qui souhaitent se présenter. L'accès au formulaire
+                        nécessite deux étapes : le choix de l'élection, puis l'**authentification** pour prouver que
+                        l'on est électeur. Le candidat doit remplir le formulaire et accepter les conditions spécifiques
+                        à l'élection. [span_6](start_span)Un **récépissé d'inscription** est généré comme preuve de
+                        dépôt de candidature[span_6](end_span).</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">3. Procédure de Vote</button>
+                <div class="accordion-content">
+                    <p>La page **Vote** n'est active que le jour officiel du scrutin. Pour voter, l'électeur doit
+                        s'**authentifier** avec son identifiant. L'électeur peut ensuite faire un **choix unique** parmi
+                        les candidats. [span_7](start_span)Le système garantit qu'il est impossible de voter une
+                        deuxième fois[span_7](end_span).</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">4. Affichage des Résultats</button>
+                <div class="accordion-content">
+                    [span_8](start_span)<p>Après la clôture de l'élection et le décompte simulé, les résultats finaux
+                        seront affichés directement sur la **Page d'Accueil**[span_8](end_span).</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const headers = document.querySelectorAll('.accordion-header');
+
+            headers.forEach(header => {
+                header.addEventListener('click', () => {
+                    // Trouver le contenu associé (le div juste après le bouton)
+                    const content = header.nextElementSibling;
+
+                    // 1. Fermer tous les autres contenus ouverts (optionnel, pour garder un affichage propre)
+                    document.querySelectorAll('.accordion-header.active').forEach(activeHeader => {
+                        if (activeHeader !== header) {
+                            activeHeader.classList.remove('active');
+                            activeHeader.nextElementSibling.classList.remove('open');
+                        }
+                    });
+
+                    // 2. Basculer la classe 'active' sur l'en-tête cliqué
+                    header.classList.toggle('active');
+
+                    // 3. Basculer la classe 'open' sur le contenu
+                    content.classList.toggle('open');
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

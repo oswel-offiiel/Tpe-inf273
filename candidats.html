@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>condidats</title>
+    <link rel="stylesheet" href="autre-style.css">
+</head>
+
+<body>
+    <main class="container form-page">
+        <h2>Inscription des Candidats</h2>
+        <p class="subtitle">Processus d'inscription en trois étapes : 1. Choix de l'élection, 2. Authentification (Être
+            Électeur), 3. Formulaire de Candidature.</p>
+
+        <section id="etape1" class="step-section active">
+            <h3>Étape 1 : Choix de l'Élection</h3>
+            <div class="form-group">
+                <label for="typeElection">Pour quelle élection souhaitez-vous vous présenter ?</label>
+                <select id="typeElection" required
+                    onchange="document.getElementById('etape1').style.display='none'; document.getElementById('etape2').style.display='block';">
+                    <option value="">-- Sélectionner l'élection --</option>
+                    <option value="presidentielle">Élection Présidentielle</option>
+                    <option value="legislative">Élection Législative</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="etape2" class="step-section" style="display:none;">
+            <h3>Étape 2 : Vérification du Statut d'Électeur</h3>
+            [span_0](start_span)<p>Veuillez vous authentifier pour confirmer que vous êtes bien inscrit sur les listes
+                électorales[span_0](end_span).</p>
+            <div class="data-form">
+                <div class="form-group">
+                    <label for="candidatID">Votre Identifiant Électeur :</label>
+                    <input type="text" id="candidatID" required>
+                </div>
+                <button onclick="simulateAuth()" class="submit-button">S'Authentifier</button>
+            </div>
+        </section>
+
+        <section id="etape3" class="step-section" style="display:none;">
+            <h3>Étape 3 : Remplir le Dossier de Candidature</h3>
+            [span_1](start_span)<p class="note">Respectez les conditions requises pour l'élection
+                sélectionnée[span_1](end_span).</p>
+            <form id="candidatForm" class="data-form">
+                <div class="form-group">
+                    <label for="professionFoi">Profession de Foi (Résumé) :</label>
+                    <textarea id="professionFoi" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="parti">Parti Politique / Affiliation :</label>
+                    <input type="text" id="parti" required>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="conditions" required>
+                    <label for="conditions">J'accepte les conditions d'éligibilité.</label>
+                </div>
+                <button type="submit" class="submit-button">Soumettre la Candidature</button>
+            </form>
+        </section>
+
+        <div id="recepisseSection" class="quitus-box" style="display:none; border-left-color: #28a745;">
+            <h3>✅ Récépissé d'Inscription de Candidature</h3>
+            <div class="quitus-details">
+                [span_2](start_span)<p>Votre demande de candidature a été enregistrée avec succès[span_2](end_span).</p>
+                <p><strong>Candidat N° :</strong> <span id="candidatRef">CAND-2025-001</span></p>
+                <p><strong>Élection :</strong> <span id="recepisseElection"></span></p>
+                <p><strong>Date de Soumission :</strong> <span id="recepisseDate"></span></p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
